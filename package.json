@@ -1,0 +1,21 @@
+{
+  "name": "axie-hangout",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@axieinfinity/mixer": "^1.4.8",
+    "phaser": "^3.85.2",
+    "pixi-spine": "^4.0.4",
+    "pixi.js": "^7.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1"
+  }
+}
