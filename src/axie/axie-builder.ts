@@ -1,6 +1,5 @@
-import { Spine, TextureAtlas } from 'pixi-spine';
-// @ts-ignore - runtime-3.8 types are bundled within pixi-spine
-import { AtlasAttachmentLoader, SkeletonJson } from '@pixi-spine/runtime-3.8';
+import { TextureAtlas } from 'pixi-spine';
+import { AtlasAttachmentLoader, SkeletonJson, Spine } from '@pixi-spine/runtime-3.8';
 import { Texture, utils as PixiUtils, Assets } from 'pixi.js';
 import {
   getAxieSpineFromGenes,
@@ -91,13 +90,14 @@ export async function buildAxieSpine(
   const allTextures = await loadImages(images);
 
   const spineAtlas = new TextureAtlas();
-  (spineAtlas as any).addTextureHash(allTextures, false);
+  // Texture type mismatch between pixi.js and @pixi-spine duplicate @pixi/core deps
+  spineAtlas.addTextureHash(allTextures as Record<string, unknown> as Parameters<TextureAtlas['addTextureHash']>[0], false);
 
-  const spineAtlasLoader = new AtlasAttachmentLoader(spineAtlas as any);
+  const spineAtlasLoader = new AtlasAttachmentLoader(spineAtlas);
   const spineJsonParser = new SkeletonJson(spineAtlasLoader);
-  const spineData = spineJsonParser.readSkeletonData(skeletonDataAsset as any);
+  const spineData = spineJsonParser.readSkeletonData(skeletonDataAsset);
 
-  const spine = new Spine(spineData as any);
+  const spine = new Spine(spineData);
   spine.scale.set(AXIE_SCALE);
 
   return { spine, variant, combo };
